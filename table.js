@@ -1,42 +1,89 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-function appear(el){
- if(!reduced.matches)el.animate?.([{opacity:.1,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing:'ease-out'})
+// One entrance per element. Rapid selections must not stack effects.
+const entrances=new Map();
+function appear(el,from='translateY(7px)'){
+ entrances.get(el)?.cancel();
+ if(reduced.matches||!el.animate)return;
+ const effect=el.animate([{opacity:.35,transform:from},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
+ entrances.set(el,effect);
+ effect.onfinish=effect.oncancel=()=>{if(entrances.get(el)===effect)entrances.delete(el)};
 }
+reduced.addEventListener('change',()=>{
+ if(reduced.matches)for(const effect of entrances.values())effect.cancel();
+});
 
-// Run only while the section is on screen. Manual selection keeps the chosen slide.
+// Restart only for a new selection. Resting on a tab must not freeze the dial.
+// Keep the destination fixed while someone is about to use the Explore link.
 function rotation(section,controls,period,next){
- let visible=false,hover=false,selected=false,timer;
+ let visible=false,overAction=false,timer;
+ const action=section.querySelector('#match');
+ const live=section.querySelector('[aria-live]');
  function schedule(){
   clearInterval(timer);
-  if(visible&&!hover&&!selected&&!document.hidden&&!reduced.matches)timer=setInterval(next,period);
+  const focused=document.activeElement;
+  const keyboard=controls.contains(focused)&&focused?.matches(':focus-visible');
+  if(visible&&!overAction&&!keyboard&&(!action||focused!==action)&&!document.hidden&&!reduced.matches){
+   timer=setInterval(()=>{
+    live?.setAttribute('aria-live','off');
+    next();
+   },period);
+  }
  }
- function stop(){selected=true;schedule()}
- controls.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}});
- controls.addEventListener('pointerleave',()=>{hover=false;schedule()});
- controls.addEventListener('focusin',stop);
- controls.addEventListener('click',stop);
+ function leaveAction(){overAction=false;schedule()}
+ action?.addEventListener('pointerenter',()=>{overAction=true;schedule()});
+ action?.addEventListener('pointerleave',leaveAction);
+ action?.addEventListener('pointercancel',leaveAction);
+ action?.addEventListener('focus',schedule);
+ action?.addEventListener('blur',()=>queueMicrotask(schedule));
+ controls.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))schedule()});
+ controls.addEventListener('focusout',()=>queueMicrotask(schedule));
+ controls.addEventListener('keydown',e=>{if(e.target.matches(':focus-visible'))schedule()});
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',schedule);
  if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.25;schedule()},{threshold:[0,.25]}).observe(section);
+  new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.25;
+   if(!visible)overAction=false;
+   schedule();
+  },{threshold:[0,.25]}).observe(section);
  }
+ return schedule;
 }
 const day=$('#day'),times=[...document.querySelectorAll('.times button')];
 let slots=[],slot=0;
+// Keep layers mounted so a second tap can smoothly reverse an in-flight transition.
+function prepareMeals(){
+ const plate=$('#plate'),pairing=$('#pairing'),match=$('#match');
+ plate.replaceChildren();pairing.replaceChildren();match.replaceChildren();
+ slots.forEach(part=>{
+  if(!part)return;
+  const layer=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const art=document.createElementNS(layer.namespaceURI,'use');
+  for(const [key,value] of Object.entries({href:'#'+part.art,x:77,y:105,width:246,height:180}))art.setAttribute(key,value);
+  layer.append(art);plate.append(layer);
+  const title=element('h2',part.dishes.map(d=>d.name).join(' & '));
+  const label=element('span','Explore '+part.category.toLowerCase());
+  pairing.append(title);match.append(label);
+  part.layers=[layer,title,label];
+ });
+}
 function setTime(i){
  const part=slots[i];if(!part)return;
  slot=i;
- if(day.dataset.time!==String(i))day.classList.remove('surprise');
+ day.classList.remove('surprise');
  day.dataset.time=String(i);
- times.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
- $('#plate').setAttribute('href','#'+part.art);
- $('#pairing h2').textContent=part.dishes.map(d=>d.name).join(' & ');
- $('#match').textContent='Explore '+part.category.toLowerCase();
+ times.forEach((btn,j)=>{
+  btn.setAttribute('aria-pressed',String(i===j));
+  slots[j]?.layers.forEach(layer=>layer.setAttribute('aria-hidden',String(i!==j)));
+ });
  $('#match').dataset.filter=part.category;
- appear($('#pairing'));appear($('#plate'));
 }
-times.forEach((b,i)=>b.onclick=()=>{$('#pairing').setAttribute('aria-live','polite');setTime(i)});
-rotation(day,$('.times'),5500,()=>{
+times.forEach((b,i)=>b.onclick=()=>{
+ if(slot===i||!slots[i])return;
+ $('#pairing').setAttribute('aria-live','polite');
+ setTime(i);restartDay();
+});
+const restartDay=rotation(day,$('.times'),5500,()=>{
  for(let j=1;j<slots.length;j++){
   const i=(slot+j)%slots.length;
   if(slots[i]){setTime(i);break}
@@ -58,7 +105,7 @@ function chooseReview(i){
  current=i;
  quote.textContent='“'+reviews[i]+'”';
  [...dots.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
- if(!reduced.matches)quote.animate?.([{opacity:.1,transform:'translateX(16px)'},{opacity:1,transform:'translateX(0)'}],{duration:480,easing:'ease-out'});
+ appear(quote,'translateX(12px)');
 }
 function reviewOptions(menu){
  const visible=quotes.filter(([,match])=>!match||menu.some(i=>match.test(i.name))).map(([text])=>text);
@@ -68,18 +115,24 @@ function reviewOptions(menu){
  reviews.forEach((_,i)=>{
   const button=element('button','');
   button.setAttribute('aria-label','Review '+(i+1));
-  button.onclick=()=>{$('.testimony').setAttribute('aria-live','polite');chooseReview(i)};
+  button.onclick=()=>{
+   if(current===i)return;
+   $('.testimony').setAttribute('aria-live','polite');
+   chooseReview(i);restartReviews();
+  };
   dots.append(button)
  });
  chooseReview(Math.max(0,reviews.indexOf(keep)));
 }
 reviewOptions([]);
-rotation(love,dots,6500,()=>chooseReview((current+1)%reviews.length));
+const restartReviews=rotation(love,dots,6500,()=>chooseReview((current+1)%reviews.length));
 
 let shown='';
 function gallery(photos,available){
  const album=$('.album'),bar=$('.galleryNav');
  function display(i){
+  if(bar.children[i].getAttribute('aria-pressed')==='true')return;
+  const switching=Boolean(album.firstChild);
   shown=photos[i][0];
   const pastry=shown==='pastry',room=shown==='dining-room';
   $('.storyCopy .hand').textContent=pastry?'Save room for dessert':room?'Coin Circle, Manipal':'From the kitchen';
@@ -93,7 +146,8 @@ function gallery(photos,available){
   [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   const frame=element('figure',''),image=new Image();
   frame.className='snap';image.alt=photos[i][1];image.src=shown+'.webp';image.loading='lazy';
-  frame.append(image,element('figcaption',photos[i][1]));album.replaceChildren(frame);appear(frame);
+  frame.append(image,element('figcaption',photos[i][1]));album.replaceChildren(frame);
+  if(switching)appear(frame);
  }
  bar.replaceChildren();
  photos.forEach(([file,alt],i)=>{
@@ -131,13 +185,14 @@ function updateDisplay(all){
  };
  slots=[
   makePart('dosas','Podi Dosa','Coffee')||makePart('dosas','Masala Dosa'),
-  makePart('rice','Rice Pappu')||makePart('rice','Veg Meal'),
+  makePart('pappu','Rice Pappu')||makePart('pappu','Veg Meal'),
   makePart('cup','Ginger Tea','Mud Cake')||makePart('cup','Tea'),
   makePart('rice','Chicken Dum Biryani Full')||makePart('rice','Chicken Dindigul Biryani')
  ];
  times.forEach((b,i)=>b.hidden=!slots[i]);
  day.hidden=!slots.some(Boolean);
  document.querySelectorAll('a[href="#day"]').forEach(el=>el.hidden=day.hidden);
+ prepareMeals();
  if(!day.hidden)setTime(slots[slot]?slot:slots.findIndex(Boolean));
  const dessertButtons=[...document.querySelectorAll('.sweetOptions [data-filter]')];
  dessertButtons.forEach(b=>b.hidden=!hasCategory(b.dataset.filter));
@@ -151,10 +206,10 @@ function updateDisplay(all){
  gallery(photos,available);reviewOptions(all)
 }
 if('IntersectionObserver' in window){
- const io=new IntersectionObserver(events=>events.forEach(({target,isIntersecting})=>{
-  if(isIntersecting){target.classList.add('seen');io.unobserve(target)}
+ const io=new IntersectionObserver(events=>events.forEach(({target,isIntersecting,intersectionRatio})=>{
+  if(isIntersecting&&intersectionRatio>=.2){target.classList.add('seen');io.unobserve(target)}
  }),{threshold:.2});
- document.querySelectorAll('#day,.sweet,#delivery,footer').forEach(el=>io.observe(el))
+ document.querySelectorAll('.dial,.sweet,.album,.ride,footer').forEach(el=>io.observe(el))
 }
 
 // Never wait for a tap. Leaving the section cancels its next surprise.

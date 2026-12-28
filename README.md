@@ -28,7 +28,7 @@ Leave the server variable `SITE_EVENT` unset or set it to `off` for the original
 | Diwali | `diwali` |
 | Christmas | `christmas` |
 
-Palettes and illustration choices are in `events.js`. Only an enabled theme loads `events.css`. Automatic animation respects reduced motion. Selecting a meal or review manually stops its rotation.
+Palettes and illustration choices are in `events.js`. Only an enabled theme loads `events.css`. Automatic animation respects reduced motion. Selecting a new meal or review restarts its timer. Repeated taps on the current selection do nothing. Rotation pauses when its section is out of view, the page is hidden, or the controls have keyboard focus. The meal action also stays stable while a pointer is over it.
 
 ## Assets
 
