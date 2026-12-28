@@ -1,21 +1,35 @@
 # Brown Cherry · Manipal
 
-[Visit the website](https://brown-cherry-manipal-tasting-table.fitcactus17.chatgpt.site)
+[Visit Brown Cherry](https://brown-cherry-manipal-tasting-table.fitcactus17.chatgpt.site)
 
-A responsive restaurant and bakery site with local photography, animated SVG illustrations, dish search, category filters, a session-only list, directions and delivery options.
+A restaurant and bakery website with a searchable chalkboard menu, an illustrated daily menu guide, photography, reviews, directions and delivery links. The restaurant offers phone delivery within 5 km. Swiggy and Zomato open separately.
 
-## Local preview
+## Build and deployment
 
-Run `python3 -m http.server 8000` at the repository root and open http://localhost:8000/. Static hosting uses the bundled menu snapshot if the same-origin menu service is unavailable.
+Run `node build.mjs .` at the repository root to bundle static assets and the handler into `dist/server/index.js`. Deploy the generated module to a Workers-compatible host. Set `MENU_SOURCE` in the server environment to the restaurant's Petpooja dine-in URL. Keep the URL and session cookies out of the repository. A static file server alone cannot supply the menu. The production site is deployed separately from GitHub.
 
-## Production
+## Menu
 
-Run `node build.mjs .` to bundle the assets and menu handler into `dist/server/index.js`. Deploy that module on a Workers-compatible host. Configure the restaurant's public Petpooja dine-in URL in the server environment as `MENU_SOURCE`. Keep that setting out of the browser bundle. Site deployment is separate from this repository.
+The read-only `/api/menu` route reads public Petpooja menu HTML through an anonymous session. This is a web scraper. It never submits an order. Confirm permission for automated access with Petpooja and use an approved feed when available. If the upstream layout changes, check `menu-source.mjs`.
 
-The read-only `/api/menu` route creates a fresh anonymous session, reads the menu, excludes unavailable dishes and returns names, categories and prices. It never submits an order. Results are cached for one minute per worker instance. The browser requests updates while the page is visible. If the upstream HTML changes, check the parser in `menu-source.mjs`. Refresh the fallback `menu.json` when updating the catalogue.
+Each page load or refresh requests the menu once. Browsing, searching, changing tabs and leaving the page open make no extra menu requests. The worker shares simultaneous requests and stores no completed menu. The board uses available dishes and their prices. The full catalogue determines which food photographs and dish-specific reviews are eligible. A failed load shows Refresh page and Call us. There is no bundled menu snapshot.
 
-Guests can call for direct delivery within 5 km or open Swiggy and Zomato. Quantities stay in the current browser session and do not transfer to a delivery app.
+## Event themes
+
+Leave the server variable `SITE_EVENT` unset or set it to `off` for the original cream and cherry theme. Set it to one of the values below to enable an event across the site on the next page load. No calendar schedule or visitor override is active.
+
+| Event | SITE_EVENT |
+| --- | --- |
+| New Year | `new-year` |
+| Sankranti | `sankranti` |
+| Valentine's Day | `valentines-day` |
+| Holi | `holi` |
+| Independence Day | `independence-day` |
+| Diwali | `diwali` |
+| Christmas | `christmas` |
+
+Palettes and illustration choices are in `events.js`. Only an enabled theme loads `events.css`. Automatic animation respects reduced motion. Selecting a meal or review manually stops its rotation.
 
 ## Assets
 
-WebP photos are cropped and colour-corrected originals. The font licences are in `font-licenses.txt`. Motion honours the device’s reduced-motion setting.
+WebP photos are cropped and colour-corrected originals. Font licences are in `font-licenses.txt`.

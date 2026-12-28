@@ -20,14 +20,14 @@ export function parseMenu(html) {
   const entries=section.split(/<p class="item-name">/i).slice(1);
   for(const row of entries){
    total++;
-   if(/next-avail-pill|out of stock|sold out/i.test(row)||!/<button[^>]*\bproduct-add\b/i.test(row))continue;
+   const available=!/next-avail-pill|out of stock|sold out/i.test(row)&&/<button[^>]*\bproduct-add\b/i.test(row);
    const name=plain(row.split('</p>',1)[0]).replace(/_/g,' ').replace(/\s+/g,' ');
    const priceMatch=row.match(/<p class="item-price[^"]*">([\s\S]*?)<\/p>/i);
    if(!priceMatch)throw Error('Missing price');
    const prices=plain(priceMatch[1].replace(/<!--[\s\S]*?-->/g,'')).replace(/,/g,'').match(/[\d.]+/g);
    const price=Number(prices?.at(-1));
    if(!name||!category||!Number.isFinite(price)||price<0)throw Error('Invalid menu');
-   items.push({name,price,category});
+   items.push({name,price,category,available});
   }
  }
  if(!sections.length||!total||!html.includes('menu-container'))throw Error('Menu not found');
@@ -48,6 +48,6 @@ export async function pull(source,request=fetch){
    body:'search=&attributes_filter=&category_id_params=&group_category_id=0&parent_category_id=0'
   });
   if(!result.ok)throw Error('Menu unavailable');
-  return {items:parseMenu(await result.text()),checked:new Date().toISOString()};
+  return {items:parseMenu(await result.text())};
  }finally{clearTimeout(limit)}
 }
