@@ -1,17 +1,10 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-// One entrance per element. Rapid selections must not stack effects.
-const entrances=new Map();
-function appear(el,from='translateY(7px)'){
- entrances.get(el)?.cancel();
- if(reduced.matches||!el.animate)return;
- const effect=el.animate([{opacity:.35,transform:from},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
- entrances.set(el,effect);
- effect.onfinish=effect.oncancel=()=>{if(entrances.get(el)===effect)entrances.delete(el)};
-}
-reduced.addEventListener('change',()=>{
- if(reduced.matches)for(const effect of entrances.values())effect.cancel();
-});
 
+// Keep slides in the same grid cell. A quick reversal continues from the
+// current opacity, and the tallest slide reserves space for the controls.
+function selectSlide(container,index){
+ [...container.children].forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==index)));
+}
 // Restart only for a new selection. Resting on a tab must not freeze the dial.
 // Keep the destination fixed while someone is about to use the Explore link.
 function rotation(section,controls,period,next){
@@ -98,20 +91,20 @@ const quotes=[
  ['I loved the overall atmosphere and the food.'],
  ['…it’s a home away from home.']
 ];
-const love=$('.guests'),dots=$('.reviewTools>div'),quote=$('blockquote');
+const love=$('.guests'),dots=$('.reviewTools>div'),testimony=$('.testimony');
 let reviews=[],current=0;
 function chooseReview(i){
  if(!reviews.length)return;
  current=i;
- quote.textContent='“'+reviews[i]+'”';
+ selectSlide(testimony,i);
  [...dots.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
- appear(quote,'translateX(12px)');
 }
 function reviewOptions(menu){
  const visible=quotes.filter(([,match])=>!match||menu.some(i=>match.test(i.name))).map(([text])=>text);
  if(visible.join()===reviews.join())return;
  const keep=reviews[current];
  reviews=visible;dots.replaceChildren();
+ testimony.replaceChildren(...reviews.map(text=>element('blockquote','“'+text+'”')));
  reviews.forEach((_,i)=>{
   const button=element('button','');
   button.setAttribute('aria-label','Review '+(i+1));
@@ -132,7 +125,7 @@ function gallery(photos,available){
  const album=$('.album'),bar=$('.galleryNav');
  function display(i){
   if(bar.children[i].getAttribute('aria-pressed')==='true')return;
-  const switching=Boolean(album.firstChild);
+  selectSlide(album,i);
   shown=photos[i][0];
   const pastry=shown==='pastry',room=shown==='dining-room';
   $('.storyCopy .hand').textContent=pastry?'Save room for dessert':room?'Coin Circle, Manipal':'From the kitchen';
@@ -144,13 +137,12 @@ function gallery(photos,available){
   button.textContent=canBrowse?'Explore '+category.toLowerCase():'Menu';
   button.dataset.filter=canBrowse?category:'featured';
   [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  const frame=element('figure',''),image=new Image();
-  frame.className='snap';image.alt=photos[i][1];image.src=shown+'.webp';image.loading='lazy';
-  frame.append(image,element('figcaption',photos[i][1]));album.replaceChildren(frame);
-  if(switching)appear(frame);
  }
- bar.replaceChildren();
+ album.replaceChildren();bar.replaceChildren();
  photos.forEach(([file,alt],i)=>{
+  const frame=element('figure',''),photo=new Image();
+  frame.className='snap';photo.alt=alt;photo.loading='lazy';photo.src=file+'.webp';
+  frame.append(photo,element('figcaption',alt));album.append(frame);
   const b=element('button',''),image=new Image();
   b.setAttribute('aria-label','Show '+alt);
   image.src=file+'.webp';image.loading='lazy';image.alt='';
@@ -214,7 +206,7 @@ if('IntersectionObserver' in window){
  const io=new IntersectionObserver(events=>events.forEach(({target,isIntersecting,intersectionRatio})=>{
   if(isIntersecting&&intersectionRatio>=.2){target.classList.add('seen');io.unobserve(target)}
  }),{threshold:.2});
- document.querySelectorAll('.dial,.sweet,.album,.ride,footer').forEach(el=>io.observe(el))
+ document.querySelectorAll('.boardTitle,.dial,.sweet,.album,.ride,.visit,footer').forEach(el=>io.observe(el))
 }
 
 // Never wait for a tap. Leaving the section cancels its next surprise.

@@ -78,11 +78,24 @@
 .sweet .line:hover{color:#ffcf87}
 .sweet .actions{flex-wrap:wrap}
 .photos{position:relative}
-.snap{margin:0;background:var(--paper);padding:3.5% 3.5% 2%;rotate:4deg;box-shadow:3px 16px 24px #31100655;transition:rotate .5s;color:var(--wine)}
+.snap{position:relative;margin:0;background:var(--paper);padding:3.5% 3.5% 2%;rotate:4deg;box-shadow:3px 16px 24px #31100655;color:var(--wine)}
 .snap:before{content:"";position:absolute;left:34%;top:-3%;width:32%;height:10%;rotate:-9deg;background:#f5dd94cf}
 .snap img{width:100%;height:auto;display:block}
 .snap figcaption{text-align:center;font:700 clamp(23px,2.25vw,36px) C,cursive;padding:2% 0}
-.snap:hover{rotate:0deg}
+@media(hover:hover){.snap:hover{rotate:0deg}}
+.album{display:grid}
+.album .snap,.testimony blockquote{
+ grid-area:1/1;min-width:0;
+ transition:rotate .5s,opacity .32s ease,transform .46s cubic-bezier(.22,.68,.2,1),visibility 0s
+}
+:is(.album,.testimony)>[aria-hidden=true]{
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);
+ transition:opacity .21s ease,transform .34s ease,visibility 0s .34s
+}
+.album .snap[aria-hidden=true]{transform:translate(6px,8px) rotate(2deg)}
+.album .snap[aria-hidden=false]{z-index:1}
+.testimony blockquote[aria-hidden=false]{transition-delay:.13s}
+@media(prefers-reduced-motion:no-preference){.reviewTools button:after{transition:scale .26s ease,background-color .26s ease}}
 .guests{text-align:center;padding-block:clamp(50px,6vw,105px)}
 blockquote{font:italic 700 clamp(33px,3.9vw,68px)/1.15 F,Georgia;letter-spacing:-.038em;max-width:24ch;margin:20px auto 25px;color:var(--wine);text-wrap:balance}
 .reviewTools{justify-content:center;gap:24px;margin-top:21px;flex-wrap:wrap}
@@ -97,10 +110,18 @@ blockquote{font:italic 700 clamp(33px,3.9vw,68px)/1.15 F,Georgia;letter-spacing:
 .hours{margin:18px 0 0;max-width:366px}
 .hours div{display:flex;justify-content:space-between;gap:8px;padding-block:9px;border-top:1px dashed #efb97980}
 dd{margin:0}
-.visit iframe{width:100%;height:390px;border:6px solid #fff1dc;border-radius:20px;background:#fff1dc}
+#street{text-wrap:balance}
+.address{display:flex;align-items:center;position:relative;gap:4px}
+#copyAddress{width:44px;height:44px;flex:none;border-radius:50%;color:var(--gold,#ffdc98)}
+#copyAddress:hover,#copyAddress:focus-visible{background:#ffffff1f}
+#copyResult:not(:empty){position:absolute;bottom:100%;right:0;padding:7px 13px;border-radius:12px;background:var(--paper);color:var(--wine);font-weight:700;font-size:14px;box-shadow:0 3px 10px #34121a22}
+.locationMap{position:relative;width:100%;min-width:0;border-radius:20px;overflow:hidden;background:#fff1dc;color:var(--wine)}
+.mapBackdrop{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;font:700 26px C,cursive}
+.mapBackdrop svg{font-size:36px}
+.visit iframe{display:block;position:relative;width:100%;height:390px;border:6px solid #fff1dc;border-radius:20px}
 footer.wrap{justify-content:center}
 footer .brand svg{transform-origin:top}
-.ride.seen .scoot{animation:drive 1.7s cubic-bezier(.18,.77,.32,1) both}
+.ride.seen .scoot{animation:drive 1.55s cubic-bezier(.18,.77,.32,1) both}
 .seen .drip{animation:melt 1.7s ease-in-out}
 .album.seen,.dial.seen{animation:arrive .72s backwards}
 footer.seen .brand svg{animation:wave 1.65s ease-in-out}
@@ -118,7 +139,7 @@ footer.seen .brand svg{animation:wave 1.65s ease-in-out}
  .times{justify-content:center;margin-bottom:23px}.times button{padding-inline:12px}
  #pairing p{margin-inline:auto}.storyCopy .actions{justify-content:start}.snap{rotate:2deg}
  .photos{max-width:460px}.ride{width:68%;max-width:310px}
- .delivery,.visit,.visit .actions{align-items:center;text-align:center;justify-content:center}
+ .delivery,.visit,.visit .actions,.address{align-items:center;text-align:center;justify-content:center}
  .deliveryLinks{text-align:center}.visit iframe{height:300px}.hours{margin-inline:auto}
  .visit .actions{flex-wrap:wrap}.guests{padding-block:56px}
 
@@ -157,7 +178,6 @@ body{overflow-x:clip}
 .galleryNav button{color:var(--paper);border-radius:30px;padding:11px 15px;font-size:15px}
 .galleryNav [aria-pressed=true]{background:#ffeaca;color:var(--wine)}
 .album .snap img{aspect-ratio:1.5;object-fit:cover}
-.album .snap:nth-child(2) img{object-position:50% 26%}
 @media(max-width:800px){.table{width:96%;margin-top:32px}.hero{padding-bottom:49px}.table .note{top:93%;left:25%}.galleryNav button{padding-inline:11px}.galleryNav{gap:1px}}
 @media(max-width:380px){.galleryNav button{font-size:14px;padding-inline:8px}}
 #match{margin-top:24px}
@@ -328,3 +348,25 @@ blockquote{margin:16px auto}
 #category:focus-visible+#categories .highlight{outline:2px solid var(--butter);outline-offset:-2px}
 @keyframes unfold{from{opacity:0;transform:translateY(-4px)}}
 @media(max-width:540px){#categories{width:calc(100% + 2px)}#categories [role=option]{padding:10px;gap:7px}}
+
+
+/* Brief illustration accents. No idle animation loops or layout changes. */
+@media(prefers-reduced-motion:no-preference){
+ .boardTitle.seen .chalk path{stroke-dasharray:1;animation:trace .75s ease-out backwards}
+ .boardTitle.seen .chalk:last-child path{animation-delay:.13s}
+ .ride.seen .trail{stroke-dasharray:600;animation:drawRoute 1.45s ease-out backwards}
+ .ride.seen .destination,.visit.seen .btn .icon{transform-box:fill-box;transform-origin:center bottom;animation:pinDrop .62s .2s backwards}
+ .ride.seen .destination{animation-delay:1.02s}
+ .mapBackdrop svg{animation:pinDrop .72s ease-out}
+ #day.surprise[data-time="0"] .cloud{animation:drift 2s ease-in-out}
+ #day.surprise[data-time="3"] .stars{transform-box:fill-box;transform-origin:center;animation:twinkle 1.8s ease-in-out}
+ #day.surprise[data-time="2"] #plate>g[aria-hidden=false]{--steam-rise:steamRise}
+ .chaiSteam path{animation:var(--steam-rise,none) 1.65s ease-in-out}
+ .chaiSteam path:nth-child(2){animation-delay:.18s}
+ .chaiSteam path:last-child{animation-delay:.32s}
+}
+@keyframes drawRoute{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes pinDrop{0%{opacity:0;transform:translateY(-12px)}52%{transform:scale(1.12,.86)}74%{transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes drift{45%{transform:translate(-6px,1px)}}
+@keyframes twinkle{35%{opacity:.42;transform:scale(.91)}68%{transform:scale(1.07)}}
+@keyframes steamRise{45%{opacity:0;transform:translate(3px,-9px)}46%{opacity:0;transform:translate(-2px,6px)}}

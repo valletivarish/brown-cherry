@@ -1,6 +1,5 @@
 const $=s=>document.querySelector(s);
 document.querySelectorAll('.swig').forEach(a=>a.href='https://www.swiggy.com/city/manipal/brown-cherry-restaurant-surabhi-pride-vidyaratna-nagar-6th-cross-manipal-rest92120');
-document.querySelectorAll('.map').forEach(a=>a.href='https://www.google.com/maps/dir/?api=1&destination=13.3599139,74.783216&destination_place_id=ChIJr--95KakvDsRV3MOBYl93g8');
 document.querySelectorAll('.zom').forEach(a=>a.href='https://www.zomato.com/manipal/brown-cherry-eshwar-nagar/order');
 const board=$('#boardItems'),cat=$('#category'),search=$('#query');
 let menu=[],items=[],selection='featured',page=0,loading=false,ready=false;
@@ -185,8 +184,29 @@ function showMenu(data){
  if(selection!=='featured'&&selection&&!names.has(selection))selection='';
  buildCategories(names);render()
 }
+// A late menu response inserts sections above the map. Keep a requested
+// destination in view unless the visitor has already moved on.
+function trackDestination(){
+ const controller=new AbortController();
+ const options={signal:controller.signal,passive:true};
+ const destination=hash=>['#visit','#delivery','#day'].includes(hash)?$(hash):null;
+ let target=destination(location.hash);
+ const cancel=()=>{target=null};
+ for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,cancel,options);
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  target=link&&!event.defaultPrevented?destination(link.hash):null;
+ },options);
+ return ()=>{
+  controller.abort();
+  if(target&&!target.hidden&&location.hash==='#'+target.id){
+   target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ };
+}
 async function loadMenu(){
  if(loading||ready)return;
+ const restoreDestination=trackDestination();
  loading=true;$('#retry').disabled=true;if(!ready)render();
  try{
   const res=await fetch('/api/menu',{cache:'no-store',signal:AbortSignal.timeout(23000)});
@@ -198,8 +218,30 @@ async function loadMenu(){
   ready=false;items=[];menu=[];updateDisplay([]);
   closeCategories();$('.boardTools').hidden=true;
   $('#callUs').hidden=$('#retry').hidden=false;
- }finally{loading=false;$('#retry').disabled=false;if(!ready)render()}
+ }finally{loading=false;$('#retry').disabled=false;if(!ready)render();restoreDestination()}
 }
 // One menu request per document. Filtering and tab changes only use memory.
 $('#retry').onclick=()=>window.location.reload();
 window.addEventListener('DOMContentLoaded',loadMenu,{once:true});
+
+// The map and directions work independently of the menu request.
+const copyAddress=$('#copyAddress'),copyResult=$('#copyResult');
+if(navigator.clipboard?.writeText){
+ copyAddress.hidden=false;
+ let clearResult;
+ copyAddress.onclick=async()=>{
+  const street=$('#street');
+  try{
+   await navigator.clipboard.writeText('Brown Cherry Restaurant, '+street.textContent+', '+$('.visit .hand').textContent);
+   copyResult.textContent='Address copied';
+  }catch{
+   const range=document.createRange();
+   range.selectNodeContents(street);
+   const selection=getSelection();
+   selection.removeAllRanges();selection.addRange(range);
+   copyResult.textContent='Copy address manually';
+  }
+  clearTimeout(clearResult);
+  clearResult=setTimeout(()=>copyResult.textContent='',2200);
+ };
+}
