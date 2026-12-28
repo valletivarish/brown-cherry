@@ -1,0 +1,1360 @@
+{
+ "checked": "2026-12-28",
+ "items": [
+  {
+   "name": "Karam Dosa",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Podi Dosa",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Karam Podi Dosa",
+   "category": "Tiffins",
+   "price": 85
+  },
+  {
+   "name": "Ghee Karam Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Ghee Podi Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Plain Dosa",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Ghee Plain Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Masala Dosa",
+   "category": "Tiffins",
+   "price": 95
+  },
+  {
+   "name": "Mysore Masala Dosa",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Onion Karam Dosa",
+   "category": "Tiffins",
+   "price": 95
+  },
+  {
+   "name": "Onion Podi Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Egg Dosa",
+   "category": "Tiffins",
+   "price": 100
+  },
+  {
+   "name": "Egg Karam Dosa",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Egg Podi Dosa",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Cheese Plain Dosa",
+   "category": "Tiffins",
+   "price": 100
+  },
+  {
+   "name": "Podi Cheese Dosa",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Onion Cheese Dosa",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Paneer Dosa",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Pizza Dosa",
+   "category": "Tiffins",
+   "price": 185
+  },
+  {
+   "name": "Butter Masala Dosa",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Butter Podi Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Single Ghee Karam Dosa",
+   "category": "Tiffins",
+   "price": 55
+  },
+  {
+   "name": "Single Egg Karam Dosa",
+   "category": "Tiffins",
+   "price": 60
+  },
+  {
+   "name": "Single Karam Dosa",
+   "category": "Tiffins",
+   "price": 50
+  },
+  {
+   "name": "Single Egg Dosa",
+   "category": "Tiffins",
+   "price": 60
+  },
+  {
+   "name": "Single Podi Dosa",
+   "category": "Tiffins",
+   "price": 50
+  },
+  {
+   "name": "Ghee Masala Dosa",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Single Karam Podi Dosa",
+   "category": "Tiffins",
+   "price": 55
+  },
+  {
+   "name": "Single Plain Dosa",
+   "category": "Tiffins",
+   "price": 50
+  },
+  {
+   "name": "Single Ghee Podi Dosa",
+   "category": "Tiffins",
+   "price": 55
+  },
+  {
+   "name": "Ghee Karam Podi Dosa",
+   "category": "Tiffins",
+   "price": 95
+  },
+  {
+   "name": "Single Ghee Plain Dosa",
+   "category": "Tiffins",
+   "price": 55
+  },
+  {
+   "name": "Pesarattu",
+   "category": "Tiffins",
+   "price": 95
+  },
+  {
+   "name": "Onion Pesarattu",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "MLA Pesarattu",
+   "category": "Tiffins",
+   "price": 120
+  },
+  {
+   "name": "Upma Pesarattu",
+   "category": "Tiffins",
+   "price": 115
+  },
+  {
+   "name": "Idli (2 pc)",
+   "category": "Tiffins",
+   "price": 70
+  },
+  {
+   "name": "Ghee Podi Idli",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Egg Roll",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Veg Roll",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Paneer Roll",
+   "category": "Tiffins",
+   "price": 95
+  },
+  {
+   "name": "Ghee Podi Masala",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Onion Uttappam (1 piece)",
+   "category": "Tiffins",
+   "price": 95
+  },
+  {
+   "name": "Dip Idli",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Tawa Idli",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Kesari Bath",
+   "category": "Tiffins",
+   "price": 70
+  },
+  {
+   "name": "Onion Cheese Karam",
+   "category": "Tiffins",
+   "price": 115
+  },
+  {
+   "name": "Onion Podi Cheese",
+   "category": "Tiffins",
+   "price": 115
+  },
+  {
+   "name": "Chicken Roll",
+   "category": "Tiffins",
+   "price": 155
+  },
+  {
+   "name": "Single Egg Podi Dosa",
+   "category": "Tiffins",
+   "price": 65
+  },
+  {
+   "name": "Paneer Pesarattu",
+   "category": "Tiffins",
+   "price": 125
+  },
+  {
+   "name": "Onion Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Plain Masala Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Upma",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Kari Dosa with Salna",
+   "category": "Tiffins",
+   "price": 150
+  },
+  {
+   "name": "Parota with Chutney Sambar",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Double Egg Dosa",
+   "category": "Tiffins",
+   "price": 165
+  },
+  {
+   "name": "Karam Cheese Dosa",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Ghee Onion Uttappam (1 pc)",
+   "category": "Tiffins",
+   "price": 105
+  },
+  {
+   "name": "Double Egg Single Dosa",
+   "category": "Tiffins",
+   "price": 90
+  },
+  {
+   "name": "Single Ghee Karam Podi",
+   "category": "Tiffins",
+   "price": 60
+  },
+  {
+   "name": "Butter Garlic Roast",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Masala Garlic Roast",
+   "category": "Tiffins",
+   "price": 120
+  },
+  {
+   "name": "Ghee Podi Thatte Idli",
+   "category": "Tiffins",
+   "price": 120
+  },
+  {
+   "name": "Thatte Idli",
+   "category": "Tiffins",
+   "price": 80
+  },
+  {
+   "name": "Chow Chow Bath",
+   "category": "Tiffins",
+   "price": 110
+  },
+  {
+   "name": "Breakfast Combo",
+   "category": "Tiffins",
+   "price": 220
+  },
+  {
+   "name": "Chicken Pakoda (8 pc)",
+   "category": "Non-veg starters",
+   "price": 200
+  },
+  {
+   "name": "Single Onion Omelette",
+   "category": "Non-veg starters",
+   "price": 45
+  },
+  {
+   "name": "Single Omelette",
+   "category": "Non-veg starters",
+   "price": 40
+  },
+  {
+   "name": "Double Omelette",
+   "category": "Non-veg starters",
+   "price": 60
+  },
+  {
+   "name": "Double Onion Omelette",
+   "category": "Non-veg starters",
+   "price": 70
+  },
+  {
+   "name": "Chicken Kebab Full",
+   "category": "Non-veg starters",
+   "price": 195
+  },
+  {
+   "name": "Chicken Kebab Half",
+   "category": "Non-veg starters",
+   "price": 110
+  },
+  {
+   "name": "Chicken Pakoda Half (4 pc)",
+   "category": "Non-veg starters",
+   "price": 120
+  },
+  {
+   "name": "Liver Fry Full",
+   "category": "Non-veg starters",
+   "price": 140
+  },
+  {
+   "name": "Liver Fry Half",
+   "category": "Non-veg starters",
+   "price": 80
+  },
+  {
+   "name": "Chicken Ghee Roast (4 pc)",
+   "category": "Non-veg starters",
+   "price": 220
+  },
+  {
+   "name": "Chicken Ghee Roast (8 pc)",
+   "category": "Non-veg starters",
+   "price": 380
+  },
+  {
+   "name": "Boiled Egg",
+   "category": "Non-veg starters",
+   "price": 25
+  },
+  {
+   "name": "Gobi Dry",
+   "category": "Veg starters",
+   "price": 130
+  },
+  {
+   "name": "Onion Pakoda",
+   "category": "Veg starters",
+   "price": 100
+  },
+  {
+   "name": "Veg Meal",
+   "category": "Veg mains",
+   "price": 165
+  },
+  {
+   "name": "Rice Pappu",
+   "category": "Veg mains",
+   "price": 105
+  },
+  {
+   "name": "Special Veg Meal",
+   "category": "Veg mains",
+   "price": 250
+  },
+  {
+   "name": "Puliohara",
+   "category": "Veg mains",
+   "price": 95
+  },
+  {
+   "name": "Masala Curd Rice",
+   "category": "Veg mains",
+   "price": 90
+  },
+  {
+   "name": "Sambar Rice",
+   "category": "Veg mains",
+   "price": 90
+  },
+  {
+   "name": "Bhagara Rice with Gutti Vankaya",
+   "category": "Veg mains",
+   "price": 165
+  },
+  {
+   "name": "Jowar Roti & Pappu",
+   "category": "Veg mains",
+   "price": 125
+  },
+  {
+   "name": "Extra Papad",
+   "category": "Veg mains",
+   "price": 15
+  },
+  {
+   "name": "Curd",
+   "category": "Veg mains",
+   "price": 25
+  },
+  {
+   "name": "Parota with Pappu",
+   "category": "Veg mains",
+   "price": 110
+  },
+  {
+   "name": "Extra Ghee",
+   "category": "Veg mains",
+   "price": 25
+  },
+  {
+   "name": "Baghara Rice with Pappu",
+   "category": "Veg mains",
+   "price": 160
+  },
+  {
+   "name": "Chapathi with Pappu",
+   "category": "Veg mains",
+   "price": 120
+  },
+  {
+   "name": "Chapathi with Gutti Vankaya (Brinjal)",
+   "category": "Veg mains",
+   "price": 150
+  },
+  {
+   "name": "Parota with Gutti Vankaya (Brinjal)",
+   "category": "Veg mains",
+   "price": 140
+  },
+  {
+   "name": "Rice with Rasam",
+   "category": "Veg mains",
+   "price": 90
+  },
+  {
+   "name": "Rice with Podi, Ghee & Papad",
+   "category": "Veg mains",
+   "price": 100
+  },
+  {
+   "name": "Parota with Chana Masala",
+   "category": "Veg mains",
+   "price": 145
+  },
+  {
+   "name": "Chapathi with Chana Masala",
+   "category": "Veg mains",
+   "price": 150
+  },
+  {
+   "name": "Rice with Majjiga Pulusu",
+   "category": "Veg mains",
+   "price": 110
+  },
+  {
+   "name": "White Rice with Gutti Vankaya",
+   "category": "Veg mains",
+   "price": 125
+  },
+  {
+   "name": "Tomato Chutney Rice (Andhra Style)",
+   "category": "Veg mains",
+   "price": 100
+  },
+  {
+   "name": "Jowar Roti Veg Meal",
+   "category": "Veg mains",
+   "price": 190
+  },
+  {
+   "name": "Jowar Roti with Gutti Vankaya",
+   "category": "Veg mains",
+   "price": 160
+  },
+  {
+   "name": "Chicken Dum Biryani Full",
+   "category": "Non-veg mains",
+   "price": 220
+  },
+  {
+   "name": "White Rice with Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 180
+  },
+  {
+   "name": "Bhagara Rice with Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 220
+  },
+  {
+   "name": "Kushka with Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 220
+  },
+  {
+   "name": "Parota with Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 170
+  },
+  {
+   "name": "Jowar Roti with Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 185
+  },
+  {
+   "name": "Chicken Dum Biryani Half",
+   "category": "Non-veg mains",
+   "price": 140
+  },
+  {
+   "name": "Plain Dosa Full Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 160
+  },
+  {
+   "name": "Plain Dosa Chicken Curry Half",
+   "category": "Non-veg mains",
+   "price": 130
+  },
+  {
+   "name": "Ghee Dosa Chicken Curry Half",
+   "category": "Non-veg mains",
+   "price": 140
+  },
+  {
+   "name": "Karam Dosa Full Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 175
+  },
+  {
+   "name": "White Rice Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 180
+  },
+  {
+   "name": "Rice with Gongura Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 190
+  },
+  {
+   "name": "Egg Dosa Chicken Curry Full",
+   "category": "Non-veg mains",
+   "price": 200
+  },
+  {
+   "name": "Baghara Rice with Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 215
+  },
+  {
+   "name": "Chapathi with Gongura Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 200
+  },
+  {
+   "name": "Chapathi with Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 190
+  },
+  {
+   "name": "Non Veg Meal",
+   "category": "Non-veg mains",
+   "price": 240
+  },
+  {
+   "name": "Ghee Dosa with Full Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 185
+  },
+  {
+   "name": "Liver & Rice-Rasam",
+   "category": "Non-veg mains",
+   "price": 140
+  },
+  {
+   "name": "Liver Fry with Chapathi",
+   "category": "Non-veg mains",
+   "price": 180
+  },
+  {
+   "name": "Parota with Egg Masala",
+   "category": "Non-veg mains",
+   "price": 165
+  },
+  {
+   "name": "Chapathi with Egg Masala",
+   "category": "Non-veg mains",
+   "price": 170
+  },
+  {
+   "name": "Baghara Rice with Egg Masala",
+   "category": "Non-veg mains",
+   "price": 180
+  },
+  {
+   "name": "Egg Karam Dosa with Full Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 205
+  },
+  {
+   "name": "Chapathi Chicken Ghee Roast",
+   "category": "Non-veg mains",
+   "price": 265
+  },
+  {
+   "name": "Podi Dosa Half Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 140
+  },
+  {
+   "name": "Half Chicken Kebab Biryani",
+   "category": "Non-veg mains",
+   "price": 155
+  },
+  {
+   "name": "Full Chicken Kebab Biryani",
+   "category": "Non-veg mains",
+   "price": 245
+  },
+  {
+   "name": "Biryani Combo",
+   "category": "Non-veg mains",
+   "price": 250
+  },
+  {
+   "name": "Idli with Chicken Curry",
+   "category": "Non-veg mains",
+   "price": 150
+  },
+  {
+   "name": "Parota with Gongura Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 185
+  },
+  {
+   "name": "Baghara Rice with Gongura Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 225
+  },
+  {
+   "name": "Egg Dosa with Chicken Angara Full",
+   "category": "Non-veg mains",
+   "price": 210
+  },
+  {
+   "name": "White Rice with Egg Masala",
+   "category": "Non-veg mains",
+   "price": 160
+  },
+  {
+   "name": "Kushka with Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 225
+  },
+  {
+   "name": "Chicken Kothu Parota",
+   "category": "Non-veg mains",
+   "price": 160
+  },
+  {
+   "name": "Kushka with Ghee Roast",
+   "category": "Non-veg mains",
+   "price": 290
+  },
+  {
+   "name": "Jowar Roti Non Veg Meal",
+   "category": "Non-veg mains",
+   "price": 250
+  },
+  {
+   "name": "Plain Dosa Chicken Ghee Roast",
+   "category": "Non-veg mains",
+   "price": 160
+  },
+  {
+   "name": "Chicken Dindigul Biryani",
+   "category": "Non-veg mains",
+   "price": 170
+  },
+  {
+   "name": "Rice Rasam Chicken Fry",
+   "category": "Non-veg mains",
+   "price": 160
+  },
+  {
+   "name": "Parota Chicken Ghee Roast",
+   "category": "Non-veg mains",
+   "price": 250
+  },
+  {
+   "name": "White Rice with Chicken Ghee Roast",
+   "category": "Non-veg mains",
+   "price": 255
+  },
+  {
+   "name": "Chapathi with Egg Tomato Curry",
+   "category": "Non-veg mains",
+   "price": 180
+  },
+  {
+   "name": "Parota with Egg Tomato Curry",
+   "category": "Non-veg mains",
+   "price": 175
+  },
+  {
+   "name": "White Rice with Egg Tomato Curry",
+   "category": "Non-veg mains",
+   "price": 170
+  },
+  {
+   "name": "Pappu - Dal",
+   "category": "Veg curries",
+   "price": 80
+  },
+  {
+   "name": "Gutti Vankaya (Brinjal Masala)",
+   "category": "Veg curries",
+   "price": 90
+  },
+  {
+   "name": "Majjiga Pulusu",
+   "category": "Veg curries",
+   "price": 75
+  },
+  {
+   "name": "Rasam",
+   "category": "Veg curries",
+   "price": 55
+  },
+  {
+   "name": "Chana Masala",
+   "category": "Veg curries",
+   "price": 100
+  },
+  {
+   "name": "Chicken Curry",
+   "category": "Non-veg curries",
+   "price": 130
+  },
+  {
+   "name": "Chicken Fry (4 pc)",
+   "category": "Non-veg curries",
+   "price": 150
+  },
+  {
+   "name": "Chicken Fry (8 pc)",
+   "category": "Non-veg curries",
+   "price": 270
+  },
+  {
+   "name": "Gongura Chicken Fry Half (4 pc)",
+   "category": "Non-veg curries",
+   "price": 160
+  },
+  {
+   "name": "Gongura Chicken Fry (8 pc)",
+   "category": "Non-veg curries",
+   "price": 290
+  },
+  {
+   "name": "Egg Masala",
+   "category": "Non-veg curries",
+   "price": 130
+  },
+  {
+   "name": "Egg Tomato Curry",
+   "category": "Non-veg curries",
+   "price": 140
+  },
+  {
+   "name": "Gulab Jamun",
+   "category": "Desserts",
+   "price": 50
+  },
+  {
+   "name": "Rasmalai",
+   "category": "Desserts",
+   "price": 65
+  },
+  {
+   "name": "Shahi Tukda",
+   "category": "Desserts",
+   "price": 85
+  },
+  {
+   "name": "Fruit Custard",
+   "category": "Desserts",
+   "price": 80
+  },
+  {
+   "name": "Choco Crumble",
+   "category": "Desserts",
+   "price": 85
+  },
+  {
+   "name": "Choco Lava",
+   "category": "Desserts",
+   "price": 70
+  },
+  {
+   "name": "Brownie with Hot Chocolate",
+   "category": "Desserts",
+   "price": 75
+  },
+  {
+   "name": "Brownie with Ice Cream",
+   "category": "Desserts",
+   "price": 120
+  },
+  {
+   "name": "Sizzling Brownie",
+   "category": "Desserts",
+   "price": 180
+  },
+  {
+   "name": "Truffle Pastry",
+   "category": "Desserts",
+   "price": 105
+  },
+  {
+   "name": "Chocolate Mousse",
+   "category": "Desserts",
+   "price": 65
+  },
+  {
+   "name": "Choco Lava with Ice Cream",
+   "category": "Desserts",
+   "price": 110
+  },
+  {
+   "name": "Mud Cake",
+   "category": "Desserts",
+   "price": 100
+  },
+  {
+   "name": "Dark Chocolate Donut",
+   "category": "Desserts",
+   "price": 95
+  },
+  {
+   "name": "White Chocolate Donut",
+   "category": "Desserts",
+   "price": 90
+  },
+  {
+   "name": "Gulab Jamun with Ice Cream",
+   "category": "Desserts",
+   "price": 105
+  },
+  {
+   "name": "Single Layer Pan Cake (White)",
+   "category": "Desserts",
+   "price": 115
+  },
+  {
+   "name": "Double Layer Pan Cake (Dark and Milk)",
+   "category": "Desserts",
+   "price": 170
+  },
+  {
+   "name": "Milk Chocolate Donut",
+   "category": "Desserts",
+   "price": 90
+  },
+  {
+   "name": "Milk Chocolate Cheese Cake",
+   "category": "Desserts",
+   "price": 160
+  },
+  {
+   "name": "Pheni Sweet",
+   "category": "Desserts",
+   "price": 105
+  },
+  {
+   "name": "Single Layer Pan Cake (Dark)",
+   "category": "Desserts",
+   "price": 120
+  },
+  {
+   "name": "Dark Chocolate Cheese Cake",
+   "category": "Desserts",
+   "price": 160
+  },
+  {
+   "name": "Gajar Halwa",
+   "category": "Desserts",
+   "price": 75
+  },
+  {
+   "name": "Gajar Halwa with Ice Cream",
+   "category": "Desserts",
+   "price": 115
+  },
+  {
+   "name": "Single Layer Pan Cake (Milk)",
+   "category": "Desserts",
+   "price": 110
+  },
+  {
+   "name": "Double Layer Pan Cake (Dark)",
+   "category": "Desserts",
+   "price": 180
+  },
+  {
+   "name": "Double Layer Pan Cake (Milk)",
+   "category": "Desserts",
+   "price": 165
+  },
+  {
+   "name": "Double Layer Pan Cake (White)",
+   "category": "Desserts",
+   "price": 165
+  },
+  {
+   "name": "Triple Choco Mousse",
+   "category": "Desserts",
+   "price": 90
+  },
+  {
+   "name": "Tres Leches",
+   "category": "Desserts",
+   "price": 110
+  },
+  {
+   "name": "Tiramisu Cake",
+   "category": "Desserts",
+   "price": 140
+  },
+  {
+   "name": "Rabadi Pheni",
+   "category": "Desserts",
+   "price": 115
+  },
+  {
+   "name": "Kunafa Ice Cream (2 scoops)",
+   "category": "Desserts",
+   "price": 190
+  },
+  {
+   "name": "Kunafa Ice Cream (1 scoop)",
+   "category": "Desserts",
+   "price": 110
+  },
+  {
+   "name": "Choco Pie Kunafa",
+   "category": "Desserts",
+   "price": 110
+  },
+  {
+   "name": "Fruit Custard with Ice Cream",
+   "category": "Desserts",
+   "price": 125
+  },
+  {
+   "name": "Lotus Biscoff Brownie",
+   "category": "Desserts",
+   "price": 95
+  },
+  {
+   "name": "Double Ka Meetha",
+   "category": "Desserts",
+   "price": 90
+  },
+  {
+   "name": "Brownie with Chocolate Ice Cream",
+   "category": "Desserts",
+   "price": 135
+  },
+  {
+   "name": "Chocolate Bowl",
+   "category": "Desserts",
+   "price": 180
+  },
+  {
+   "name": "Cookie Pie",
+   "category": "Desserts",
+   "price": 140
+  },
+  {
+   "name": "Coffee",
+   "category": "Beverages",
+   "price": 25
+  },
+  {
+   "name": "Tea",
+   "category": "Beverages",
+   "price": 25
+  },
+  {
+   "name": "Boost",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Fresh Lime Juice",
+   "category": "Beverages",
+   "price": 40
+  },
+  {
+   "name": "Fresh Lime Soda (Sweet)",
+   "category": "Beverages",
+   "price": 50
+  },
+  {
+   "name": "Water Bottle (½ L)",
+   "category": "Beverages",
+   "price": 10
+  },
+  {
+   "name": "Water Bottle (1 L)",
+   "category": "Beverages",
+   "price": 20
+  },
+  {
+   "name": "Mountain Dew",
+   "category": "Beverages",
+   "price": 20
+  },
+  {
+   "name": "Pepsi Bottle",
+   "category": "Beverages",
+   "price": 20
+  },
+  {
+   "name": "Ginger Tea",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Roohafza",
+   "category": "Beverages",
+   "price": 50
+  },
+  {
+   "name": "Lemon Tea",
+   "category": "Beverages",
+   "price": 25
+  },
+  {
+   "name": "Lemon Tea with Honey",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Black Coffee",
+   "category": "Beverages",
+   "price": 25
+  },
+  {
+   "name": "Black Tea",
+   "category": "Beverages",
+   "price": 25
+  },
+  {
+   "name": "Fresh Lime Soda (Salt)",
+   "category": "Beverages",
+   "price": 50
+  },
+  {
+   "name": "Cardamom Tea",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Horlicks",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Sprite",
+   "category": "Beverages",
+   "price": 20
+  },
+  {
+   "name": "Jaggery Tea",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Jaggery Coffee",
+   "category": "Beverages",
+   "price": 30
+  },
+  {
+   "name": "Coke",
+   "category": "Beverages",
+   "price": 20
+  },
+  {
+   "name": "Black Currant Mocktail",
+   "category": "Beverages",
+   "price": 130
+  },
+  {
+   "name": "Blueberry Mocktail",
+   "category": "Beverages",
+   "price": 130
+  },
+  {
+   "name": "Coffee Scoop",
+   "category": "Ice creams",
+   "price": 80
+  },
+  {
+   "name": "Vanilla Scoop",
+   "category": "Ice creams",
+   "price": 55
+  },
+  {
+   "name": "Belgium Chocolate",
+   "category": "Ice creams",
+   "price": 85
+  },
+  {
+   "name": "Brown Cherry Special",
+   "category": "Special ice creams",
+   "price": 140
+  },
+  {
+   "name": "Choco Dad",
+   "category": "Special ice creams",
+   "price": 145
+  },
+  {
+   "name": "Tiramisu Ice Cream",
+   "category": "Special ice creams",
+   "price": 155
+  },
+  {
+   "name": "Cold Coffee",
+   "category": "Milkshakes & thick shakes",
+   "price": 90
+  },
+  {
+   "name": "Chocolate Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 85
+  },
+  {
+   "name": "Brownie Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 105
+  },
+  {
+   "name": "Blueberry Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 95
+  },
+  {
+   "name": "Lassi (300 ml)",
+   "category": "Milkshakes & thick shakes",
+   "price": 60
+  },
+  {
+   "name": "Pineapple Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 85
+  },
+  {
+   "name": "Strawberry Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 90
+  },
+  {
+   "name": "Black Currant Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 90
+  },
+  {
+   "name": "Oreo Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 85
+  },
+  {
+   "name": "Chocolate Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 130
+  },
+  {
+   "name": "Brownie Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 135
+  },
+  {
+   "name": "Blueberry Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 140
+  },
+  {
+   "name": "Pineapple Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 120
+  },
+  {
+   "name": "Strawberry Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 130
+  },
+  {
+   "name": "Black Currant Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 130
+  },
+  {
+   "name": "Oreo Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 135
+  },
+  {
+   "name": "Chilled Badam Milk (No Preservatives & No Essence)",
+   "category": "Milkshakes & thick shakes",
+   "price": 70
+  },
+  {
+   "name": "Litchi Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 90
+  },
+  {
+   "name": "Litchi Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 130
+  },
+  {
+   "name": "Peanut Butter Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 90
+  },
+  {
+   "name": "Mango Fruit Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 160
+  },
+  {
+   "name": "Mango Fruit Milk Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 100
+  },
+  {
+   "name": "Cookie Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 110
+  },
+  {
+   "name": "Cold Boost",
+   "category": "Milkshakes & thick shakes",
+   "price": 95
+  },
+  {
+   "name": "Biscoff Milkshake",
+   "category": "Milkshakes & thick shakes",
+   "price": 115
+  },
+  {
+   "name": "Biscoff Thick Shake",
+   "category": "Milkshakes & thick shakes",
+   "price": 165
+  },
+  {
+   "name": "Raita",
+   "category": "Extras",
+   "price": 35
+  },
+  {
+   "name": "Double Chocolate Cookie (Dark)",
+   "category": "Homemade sweets",
+   "price": 95
+  },
+  {
+   "name": "Plum Cake 360 g",
+   "category": "Homemade sweets",
+   "price": 360
+  },
+  {
+   "name": "Rich Plum Cake 205 g",
+   "category": "Homemade sweets",
+   "price": 205
+  },
+  {
+   "name": "Double Chocolate Cookie (Milk)",
+   "category": "Homemade sweets",
+   "price": 95
+  },
+  {
+   "name": "Rich Plum Cake 115 g",
+   "category": "Homemade sweets",
+   "price": 115
+  },
+  {
+   "name": "Rich Plum Cake 115 g [BC]",
+   "category": "Homemade sweets",
+   "price": 150
+  }
+ ]
+}
