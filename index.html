@@ -4,7 +4,7 @@
 <meta name="description" content="Explore Andhra comfort food, cakes and desserts at Brown Cherry near Coin Circle in Manipal.">
 <link rel="preload" href="Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
 <meta name="theme-color" content="#fff6e5"><link rel="icon" href="cherry.svg"><link rel="preload" href="menu.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="table.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="twins" viewBox="0 0 100 88">
@@ -17,10 +17,58 @@
 <path d="M11 55q2 -5 7 -5M58 49q3 -5 8 -5" stroke="#fff3d5" fill="none"/></g></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="dosas" viewBox="0 0 300 220">
+<g stroke="#542216" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="151" cy="144" rx="139" ry="60" fill="#da9875"/>
+<ellipse cx="151" cy="136" rx="140" ry="60" fill="#fff9ed"/>
+<ellipse cx="151" cy="134" rx="128" ry="50" fill="#ffebca"/>
+<path fill="#8ca34c" d="M33 135Q88 87 225 101L264 146Q156 194 47 161Z"/>
+<path fill="none" stroke="#52632e" d="M52 146L237 125M86 142l-11-22m54 17-14-30m50 24-14-26m44 22-9-22m-72 39 19 20m26-25 14 18m26-23 10 14"/>
+<g transform="rotate(-15 150 110)">
+<path fill="#efa12f" d="M49 142C26 138 29 79 57 75Q153 62 243 71C276 78 274 131 247 137Z"/>
+<path fill="#ffd66d" d="M50 127C40 116 46 85 64 85L240 79Q219 98 227 122Z" stroke="none"/>
+<path d="M234 138C213 113 225 67 247 72C271 74 268 138 247 137Q220 136 233 94Q240 77 249 92Q258 109 243 125Q235 125 240 108" fill="#c37029"/>
+<path d="M46 128Q184 120 225 122" fill="none"/>
+<path stroke="#b66420" d="M59 100l5-4m18 12 6-4m-12-15 2-1m27 9 7-5m5 20 4-4m28-15 5 1m11 8 3-3m23-10 7 1m-4 18 2-4m-52 9 2-3"/>
+</g>
+<g transform="translate(14 39)"><path fill="#dc967b" d="M1 20Q2 57 37 57Q72 56 73 20"/><ellipse cx="37" cy="20" rx="36" ry="17" fill="#fff4d4"/><path d="M12 24q22-19 51-1" fill="none"/><path d="M35 22q-12 0-14-10 11 0 14 10 9-13 17-10-4 10-17 10" fill="#759444"/></g>
+<g transform="translate(86 30)"><path fill="#df9c72" d="M1 22Q2 54 37 54Q72 54 73 22"/><ellipse cx="37" cy="20" rx="36" ry="17" fill="#fff2cc"/><ellipse cx="37" cy="21" rx="30" ry="12" fill="#ce4a22"/><path d="M24 19l3 2m15 3 7-4m-12-4h2" stroke="#ffd039"/></g>
+</g></symbol>
+<symbol id="rice" viewBox="0 0 300 220">
+<g fill="#ffc366" stroke="#542216" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="153" cy="193" rx="96" ry="10" fill="#542216" opacity=".15"/>
+<path fill="none" stroke-width="10" d="M60 103C12 41-22 126 56 133m185-30c48-62 82 23 4 30"/>
+<path d="M62 91Q1 123 89 185Q150 205 215 185Q291 123 239 91Z" fill="#d87137"/>
+<path d="M53 119Q127 147 246 118Q248 145 225 161Q134 182 77 154Z" stroke="none"/>
+<ellipse cx="150" cy="90" rx="108" ry="34"/>
+<path d="M52 92q-3-14 14-18 1-16 17-14 8-17 24-14 4-17 24-10 17-19 35-4 27-5 34 15 20-4 29 17 19 0 20 26-64 45-197 2Z" fill="#ffe3a3"/>
+<path d="M74 82q30-23 42-15 5-15 15-13 30 17-12 40l-29 3zM164 90q-1-33 24-26 16 2 27 28-24 13-51-2" fill="#c55225"/>
+<path d="M122 60Q103 59 97 33Q120 35 127 53Q133 27 157 25Q160 53 122 60M163 86Q178 52 201 49Q197 78 163 86Q161 76 148 70Q142 89 163 86" fill="#7e9637"/>
+<path stroke="#c27822" d="M78 70l6-3m10-12 4 4m-19 37 3 2m52-28 6-3m28-18 6 3m-26 9 1-6m-9 35 4-5m-24 14 7-3m25 7 4-4m14 3 5-5m12 8 3-4m40-20 5-4m-19-9-6-3m-8 35 6-4"/>
+<path stroke="#fff2c7" fill="none" d="M67 130q3 9 15 16m-25-46q34 15 52 15"/>
+</g></symbol>
+<symbol id="slice" viewBox="0 0 300 220">
+<g stroke="#542216" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="151" cy="163" rx="125" ry="38" fill="#edab9c"/><ellipse cx="151" cy="157" rx="126" ry="38" fill="#fff6e1"/>
+<path d="M60 91L238 75V152L60 174Z" fill="#8c412b"/><path d="M60 112L238 96V109L60 128ZM60 141L238 123V136L60 155Z" fill="#ffc6ae"/>
+<path fill="#552619" d="M57 89L177 40Q230 48 244 76L239 93Q230 79 223 98Q213 110 206 96Q196 82 186 100L185 126Q179 141 171 127L170 101Q165 86 151 105Q142 113 132 102Q120 91 116 110Q111 121 103 107Q94 95 75 109Q61 116 57 105Z"/>
+<path fill="none" stroke="#d58b68" d="M75 91L207 79M101 81l56-24m55 4 15 11"/>
+<path fill="#fff4d7" d="M150 68Q141 57 159 51Q157 41 174 40Q188 29 197 47Q217 51 210 67Q187 78 150 68Z"/>
+<circle fill="#cb2029" cx="177" cy="35" r="19"/><path fill="none" d="M178 27Q182 4 206 6"/><path d="M170 26l-3 5" stroke="#fff9e9"/>
+</g></symbol>
+<symbol id="cup" viewBox="0 0 300 220"><g stroke="#542216" stroke-width="4" stroke-linecap="round">
+<ellipse cx="145" cy="175" rx="113" ry="27" fill="#e89472"/><ellipse cx="145" cy="170" rx="114" ry="26" fill="#fffaec"/>
+<path d="M197 91Q279 64 255 119Q248 135 186 148L189 135Q243 123 242 105Q239 93 194 108Z" fill="#ffefe0"/>
+<path d="M60 80Q68 184 129 180Q210 184 213 80" fill="#cc3732"/>
+<ellipse cx="136" cy="80" rx="77" ry="22" fill="#fff4dc"/><ellipse cx="136" cy="84" rx="65" ry="15" fill="#a85432"/>
+<path d="M99 82q16-13 48-7M78 109q2 17 13 26" fill="none" stroke="#fff2c5"/>
+<path d="M136 157C89 134 120 110 137 128C157 107 185 134 136 157Z" fill="#fff4dc"/>
+<path d="M106 47c14-15-16-21-3-37m36 36c14-15-16-21-3-37m36 41c14-15-16-21-3-37" fill="none"/>
+</g></symbol>
 </defs></svg>
 <header id="top"><nav class="wrap">
 <a class="brand" href="#top">brown cherry<svg aria-hidden="true"><use href="#twins"/></svg></a>
-<div class="links"><a href="#menu">Browse dishes</a><a href="#delivery">Delivery</a><a href="#visit">Visit us</a></div>
+<div class="links"><a href="#day">Meal ideas</a><a href="#menu">Menu</a><a href="#delivery">Delivery</a><a href="#visit">Visit us</a></div>
 <button class="btn order" data-order><svg class="icon"><use href="#bag"/></svg>Order now</button>
 </nav></header>
 <main>
@@ -29,41 +77,88 @@
 <div class="words">
 <a href="#visit" class="locator"><svg class="icon"><use href="#pin"/></svg> Coin Circle, Manipal</a>
 <h1>From dosa<br>to <em>dessert.<svg class="ink swoosh" viewBox="0 0 320 29" aria-hidden="true"><path pathLength="1" d="M5 23Q122 -7 305 12Q325 16 304 16L244 17"/></svg></em></h1>
-<p>Andhra comfort food and fresh bakes,<br>all at one table.</p>
-<div class="actions"><button class="btn" data-pet>View live menu</button><a class="map line" target="_blank" rel="noopener">Get directions</a></div>
+<p>Andhra kitchen &amp; bakery</p>
+<div class="actions"><button class="btn" data-browse>Menu</button><a class="map line" target="_blank" rel="noopener">Get directions</a></div>
 </div>
 <div class="table">
-<img src="table.webp" alt="A golden dosa, veg dum biryani and a slice of chocolate cake sharing one table" width="1536" height="1024" fetchpriority="high">
-<svg class="ink steam" viewBox="0 0 100 78" aria-hidden="true"><path d="M19 72C43 45 0 46 22 17"/><path d="M51 65C74 39 30 38 51 3"/><path d="M79 74C105 49 60 43 85 20"/></svg>
-<svg class="ink rays" viewBox="0 0 100 80" aria-hidden="true"><path d="M62 42 35 15M53 59 12 50M83 31 77 4"/></svg>
+<svg class="cloth" viewBox="0 0 700 470" aria-hidden="true"><defs><pattern id="check" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H25V50H0ZM0 0H50V25H0Z" fill="#be2927" opacity=".25" fill-rule="evenodd"/><rect width="25" height="25" fill="#be2927" opacity=".53"/></pattern></defs><g transform="rotate(-7 350 235)"><rect x="80" y="58" width="520" height="348" rx="19" fill="#fff5e2"/><rect x="80" y="58" width="520" height="348" rx="19" fill="url(#check)"/></g></svg>
+<button class="polaroid first" data-browse data-filter="Tiffins" aria-label="Browse tiffins"><img src="breakfast.webp" width="532" height="592" alt="Golden dosa, chutney and sambar on a breakfast plate" fetchpriority="high"></button>
+<button class="polaroid second" data-browse data-filter="Desserts" aria-label="Browse desserts"><img src="pastry.webp" width="594" height="450" alt="Chocolate pastry with cream and chocolate curls"></button>
+<svg class="postmark" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="62" stroke="#fff2d5" stroke-width="4" fill="#ffe296"/><path id="arc" d="M20 65a45 45 0 1 1 90 0a45 45 0 1 1 -90 0" fill="none"/><text fill="#751720" font-size="14" font-family="D" font-weight="700" letter-spacing="2.4"><textPath href="#arc" startOffset="1%">BROWN CHERRY • MANIPAL • </textPath></text><use href="#twins" x="29" y="32" width="75" height="68"/></svg><svg class="ink steam" viewBox="0 0 100 78" aria-hidden="true"><path d="M19 72C43 45 0 46 22 17"/><path d="M51 65C74 39 30 38 51 3"/><path d="M79 74C105 49 60 43 85 20"/></svg>
 <svg class="ink heart" viewBox="0 0 115 90" aria-hidden="true"><path pathLength="1" d="M3 82Q50 81 81 52C132 5 80 -10 69 31C53 -8 22 33 83 65"/></svg>
 <div class="note" aria-hidden="true">save room!<svg class="ink" viewBox="0 0 150 63"><path d="M4 7C5 53 85 54 80 27C75 5 40 31 80 45Q111 55 143 30M120 30 144 28 140 50"/></svg></div>
 </div></div>
 <div class="trim"><svg aria-hidden="true" class="mascot"><use href="#twins"/></svg></div>
 </section>
 <section id="menu" class="wrap">
-<div class="heading"><h2>On the menu</h2><div class="tools"><button class="line" data-pet>Live menu</button>
+<div class="heading"><h2>Menu</h2><div class="tools">
 <button class="browse" data-browse><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search dishes</button></div></div>
-<div id="cards"></div>
-<div class="more"><span id="checked" role="status">Loading menu…</span><button class="line" data-browse id="full">Browse full menu</button></div>
+<div id="cards" role="group" aria-label="Featured dishes"></div><div class="picks"><button id="prev" aria-label="Previous dishes">‹</button><span id="position"></span><button id="next" aria-label="Next dishes">›</button></div>
+<div class="more"><button class="line" data-browse id="full">Menu</button></div>
 </section>
+<section id="day" data-time="0">
+<div class="wrap dayGrid">
+<div class="dial" aria-hidden="true"><svg viewBox="0 0 400 260">
+<path d="M22 213A178 178 0 0 1 378 213" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 9"/>
+<g class="sun"><g fill="#ffb630" stroke="#612810" stroke-width="2.6" stroke-linecap="round"><circle r="25"/><path d="M31 0h9M-31 0h-9M0 31v9M0-31v-9M22 22l6 6m-50-6-6 6m6-50-6-6m50 6 6-6"/><path d="M-7-6v4m14-4v4M-8 5q8 10 16 0" fill="none"/></g></g>
+<path fill="#ffdc77" class="moon" d="M353 89a34 34 0 1 0 30 48q-43 5-30-48"/>
+<use id="plate" href="#dosas" x="50" y="42" width="300" height="220"/>
+</svg></div>
+<div class="timeline"><div class="hand">A day at Brown Cherry</div>
+<div class="times" role="group" aria-label="Explore meals"><button aria-pressed="true">Breakfast</button><button aria-pressed="false">Lunch</button><button aria-pressed="false">Chai</button><button aria-pressed="false">Dinner</button></div>
+<div id="pairing" aria-live="polite"><h2>Podi dosa &amp; coffee.</h2></div>
+<button class="btn" data-browse data-filter="Tiffins" id="match">Explore tiffins</button></div>
+</div></section>
+<section class="sweet" id="story">
+<svg class="drip" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1200V18Q1160 34 1100 18T990 20C920 36 955 4 870 18C789 34 812 6 755 21C699 35 732 4 648 21Q550 42 502 20T378 24Q322 39 316 19C293 3 223 39 200 22C152 3 145 19 115 24C82 30 89 5 0 24Z"/></svg>
+<div class="wrap sweetGrid">
+<div class="storyCopy">
+<div class="hand">Save room for dessert</div>
+<h2>Something<br>sweet?</h2>
+
+<div class="actions"><button class="btn" data-browse data-filter="Desserts">See desserts</button><button class="line" data-browse data-filter="Homemade sweets">Homemade sweets</button></div>
+</div>
+<div class="photos"><div class="album" aria-live="polite"><figure class="snap"><img src="layer-cake.webp" loading="lazy" alt="Layers of sponge and cream"><figcaption>Layer by layer</figcaption></figure>
+<figure class="snap" hidden><img src="dosa.webp" loading="lazy" alt="Golden dosa with curry"><figcaption>Dosa & curry</figcaption></figure>
+<figure class="snap" hidden><img src="biryani.webp" loading="lazy" alt="Biryani with raita"><figcaption>Biryani time</figcaption></figure>
+<figure class="snap" hidden><img src="dining-room.webp" loading="lazy" alt="The dining room at Brown Cherry"><figcaption>Our corner of Manipal</figcaption></figure>
+<figure class="snap" hidden><img src="cake-counter.webp" loading="lazy" alt="Our chocolate cake display"><figcaption>At the counter, 2018</figcaption></figure></div><div class="galleryNav" role="group" aria-label="Choose a photo"><button aria-label="Show Layers of sponge and cream" aria-pressed="true"><img loading="lazy" width="76" height="54" src="layer-cake.webp" alt=""></button><button aria-label="Show Golden dosa with curry" aria-pressed="false"><img loading="lazy" width="76" height="54" src="dosa.webp" alt=""></button><button aria-label="Show Biryani with raita" aria-pressed="false"><img loading="lazy" width="76" height="54" src="biryani.webp" alt=""></button><button aria-label="Show The dining room at Brown Cherry" aria-pressed="false"><img loading="lazy" width="76" height="54" src="dining-room.webp" alt=""></button><button aria-label="Show Our chocolate cake display" aria-pressed="false"><img loading="lazy" width="76" height="54" src="cake-counter.webp" alt=""></button></div></div></div></section>
+<section class="guests wrap" aria-label="Guest reviews">
+<div class="hand">Guest reviews</div>
+<div class="testimony" aria-live="polite"><blockquote>“Everything on their menu is good and homely.”</blockquote></div>
+<div class="reviewTools"><div role="group" aria-label="Choose a review"><button aria-label="Review 1" aria-pressed="true"></button><button aria-label="Review 2" aria-pressed="false"></button><button aria-label="Review 3" aria-pressed="false"></button></div>
+</div></section>
 <section id="delivery"><div class="wrap delivery">
-<div><div class="hand">Staying in?</div><h2>We deliver.</h2><p>Within 5 km of Brown Cherry? Call us for direct delivery.</p></div>
-<div class="deliveryLinks"><a class="btn" href="tel:+918884401503">Call +91 88844 01503</a><div>Also on <a class="swig" target="_blank" rel="noopener">Swiggy</a> and <a class="zom" target="_blank" rel="noopener">Zomato</a></div></div>
+<div><div class="hand">Staying in?</div><h2>Delivery within 5 km.</h2></div>
+<svg aria-hidden="true" class="ride" viewBox="0 0 340 170">
+<g fill="none" stroke="#8d291d" stroke-width="3" stroke-linecap="round">
+<path stroke-dasharray="5 8" d="M5 142C222 172 68 8 29 92C-9 185 286 151 312 101"/>
+<path fill="#fff3c9" d="M311 100Q268 52 312 48Q353 52 311 100Z"/><circle cx="311" cy="67" r="7"/>
+<g class="scoot" stroke="#431e15" stroke-width="4" stroke-linejoin="round">
+<circle cx="145" cy="128" r="21" fill="#fff7e3"/><circle cx="236" cy="128" r="21" fill="#fff7e3"/>
+<path d="M88 111h21m-14-15h14m-25 33h19"/>
+<path d="M117 127Q114 86 160 84Q188 78 181 112L199 113Q221 97 204 63L218 62L239 126Q208 89 203 128Z" fill="#c82128"/>
+<path d="M130 90h48Q185 77 176 77h-44Z" fill="#703823"/><path fill="#ffdc75" d="M119 75V31H165V75Z"/>
+<path fill="#bb361e" d="M138 32h9v16h-9Z"/><path d="M193 62h24"/><path d="M225 50v22Q198 59 225 50" fill="#ffd16d"/>
+<circle cx="145" cy="128" r="4" fill="#ffe8bd"/><circle cx="236" cy="128" r="4" fill="#ffe8bd"/>
+<use href="#twins" x="161" y="12" width="56" height="52"/>
+</g></g></svg>
+<div class="deliveryLinks"><a class="btn" href="tel:+918884401503">Call to order</a><div><a class="swig" target="_blank" rel="noopener">Swiggy</a> · <a class="zom" target="_blank" rel="noopener">Zomato</a></div></div>
 </div></section>
 <section id="visit"><div class="wrap visit">
-<div><div class="hand">See you in Manipal!</div><h2>Come on over.</h2>
-<p>Brown Cherry Restaurant<br>Surabhi Pride, 6th Cross, near Coin Circle<br>Vidyaratna Nagar, Manipal, Karnataka 576104</p></div>
-<div class="actions"><a class="btn map" target="_blank" rel="noopener"><svg class="icon"><use href="#pin"/></svg>Get directions</a><a class="line" href="tel:+918884401503">+91 88844 01503</a></div>
+<div><div class="hand">Coin Circle, Manipal</div><h2>Come on over.</h2>
+<p>Surabhi Pride, 6th Cross, Vidyaratna Nagar</p><dl class="hours"><div><dt>Monday to Friday</dt><dd>8:30 am – 9:30 pm</dd></div><div><dt>Saturday &amp; Sunday</dt><dd>8:30 am – 4 pm</dd></div></dl>
+<div class="actions"><a class="btn map" target="_blank" rel="noopener"><svg class="icon"><use href="#pin"/></svg>Get directions</a><a class="line" href="tel:+918884401503">+91 88844 01503</a></div></div>
+<iframe loading="lazy" title="Brown Cherry Restaurant near Coin Circle in Manipal" src="https://maps.google.com/maps?q=13.3599139,74.783216&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top">brown cherry<svg aria-hidden="true"><use href="#twins"/></svg></a><a href="#menu" class="line">Menu</a></footer>
+<footer class="wrap"><a class="brand" href="#top">brown cherry<svg aria-hidden="true"><use href="#twins"/></svg></a><a href="#day" class="line">Meal ideas</a><a href="#top" class="line">Back to top</a></footer>
 <dialog id="catalog" aria-labelledby="allTitle">
-<div class="bar"><h2 id="allTitle">Our menu</h2><button class="close" aria-label="Close menu">×</button>
+<div class="bar"><h2 id="allTitle">Menu</h2><button class="close" aria-label="Close menu">×</button>
 <div class="searchrow"><input type="search" id="query" placeholder="Search for a dish" aria-label="Search for a dish" autocomplete="off"><select aria-label="Category" id="category"><option value="">All categories</option></select></div>
 <div class="status" id="count" role="status"></div></div>
 <div class="results" tabindex="0"></div>
-<div class="base"><button class="line" id="reset">Reset</button><button class="line" data-pet>Live menu</button><button class="btn" data-order>Order now</button></div>
+<div class="base"><button class="line" id="reset">Reset</button><button class="line" id="refresh">Refresh</button><button class="btn" data-order>Order now</button></div>
 </dialog>
 <dialog id="dishModal" aria-labelledby="dish"><button class="close" aria-label="Close dish details">×</button>
 <div class="pic"></div><div class="details"><h2 id="dish"></h2><p id="desc"></p><button class="btn" id="add">Add to my list</button></div></dialog>
@@ -72,17 +167,12 @@
 <div id="basket"></div>
 <div class="ways">
 <h3>Direct delivery within 5 km</h3>
-<p>Call Brown Cherry to confirm your order, address and total.</p>
+<p>Call to confirm your order and address.</p>
 <a href="tel:+918884401503" class="btn">Call +91 88844 01503</a>
 <div class="partners">Or order on a delivery app</div>
 <div class="pair"><a class="swig" target="_blank" rel="noopener">Swiggy</a><a class="zom" target="_blank" rel="noopener">Zomato</a></div>
-<small id="localOnly">Your list stays here. Choose your items again in the delivery app.</small>
+<small id="localOnly">Your list won’t transfer to delivery apps.</small>
 </div></dialog>
 <button id="summary" class="btn" data-order hidden></button>
-<dialog id="live" aria-labelledby="liveTitle">
-<div class="bar"><h2 id="liveTitle">What’s available?</h2><button class="close" aria-label="Close live menu options">×</button></div>
-<div class="ways"><p>Petpooja shows the kitchen’s current prices and availability.</p>
-<div class="notice">This menu is linked to <b>Table 13</b>. Please only place an order there if you’re seated at that table.</div>
-<a class="btn" id="pet" target="_blank" rel="noopener noreferrer" href="https://dinein.petpooja.com/orders/category/nv0ugfzo/Table13">Open live menu on Petpooja</a>
-<button class="line" data-order>Order for delivery</button></div></dialog>
-<script src="script.js"></script></body></html>
+
+<script src="script.js"></script><script src="table.js"></script></body></html>

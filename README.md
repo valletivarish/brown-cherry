@@ -1,29 +1,21 @@
 # Brown Cherry · Manipal
 
-Responsive restaurant and bakery website with animated cherry illustrations, a searchable menu, a personal order list, and directions. The site uses plain HTML, CSS and JavaScript. All fonts and images are local.
+[Visit the website](https://brown-cherry-manipal-tasting-table.fitcactus17.chatgpt.site)
 
-## Run locally
+A responsive restaurant and bakery site with local photography, animated SVG illustrations, dish search, category filters, a session-only list, directions and delivery options.
 
-From the repository root, run
+## Local preview
 
-```sh
-python3 -m http.server 8000
-```
+Run `python3 -m http.server 8000` at the repository root and open http://localhost:8000/. Static hosting uses the bundled menu snapshot if the same-origin menu service is unavailable.
 
-Open [localhost:8000](http://localhost:8000/). Use an HTTP server so the browser can load `menu.json`.
+## Production
 
-## Menu and ordering
+Run `node build.mjs .` to bundle the assets and menu handler into `dist/server/index.js`. Deploy that module on a Workers-compatible host. Configure the restaurant's public Petpooja dine-in URL in the server environment as `MENU_SOURCE`. Keep that setting out of the browser bundle. Site deployment is separate from this repository.
 
-- **Live menu** opens Petpooja in a new tab. The link is assigned to **Table 13**. Only guests at that table should submit dine-in orders there.
-- **Browse dishes** uses a dated snapshot of 271 menu items checked on 28 December 2026. To refresh the local catalogue, update `checked` and `items` in `menu.json`. The site does not automatically sync stock from Petpooja.
-- **My list** keeps quantities in the current browser session and calculates a dine-in subtotal. Customers confirm direct delivery within 5 km by phone or place an order separately on Swiggy or Zomato. The list does not submit orders or collect payment.
+The read-only `/api/menu` route creates a fresh anonymous session, reads the menu, excludes unavailable dishes and returns names, categories and prices. It never submits an order. Results are cached for one minute per worker instance. The browser requests updates while the page is visible. If the upstream HTML changes, check the parser in `menu-source.mjs`. Refresh the fallback `menu.json` when updating the catalogue.
 
-## Files and hosting
+Guests can call for direct delivery within 5 km or open Swiggy and Zomato. Quantities stay in the current browser session and do not transfer to a delivery app.
 
-Serve the repository root as a static website. No build step or environment variables are required. Publishing changes on a different host requires a separate deployment.
+## Assets
 
-- `index.html` contains the page, dialogs and hand-drawn SVG artwork.
-- `style.css` controls layouts, typography, animation and reduced motion.
-- `script.js` handles menu search, filters, the order list and external links.
-- `table.webp` and `selections.webp` are AI-generated illustrations of the dishes. Replace them with restaurant photography as needed.
-- `font-licenses.txt` contains the licenses for the bundled fonts.
+WebP photos are cropped and colour-corrected originals. The font licences are in `font-licenses.txt`. Motion honours the device’s reduced-motion setting.
