@@ -62,7 +62,7 @@ function prepareMeals(){
   for(const [key,value] of Object.entries({href:'#'+part.art,x:77,y:105,width:246,height:180}))art.setAttribute(key,value);
   layer.append(art);plate.append(layer);
   const title=element('h2',part.dishes.map(d=>d.name).join(' & '));
-  const label=element('span','Explore '+part.category.toLowerCase());
+  const label=element('span',part.category==='featured'?'Explore menu':'Explore '+part.category.toLowerCase());
   pairing.append(title);match.append(label);
   part.layers=[layer,title,label];
  });
@@ -160,13 +160,28 @@ function gallery(photos,available){
  display(Math.max(0,photos.findIndex(([file])=>file===shown)));
 }
 
-// Food references are matched to the source catalogue. Prices and suggestions
-// only use rows with a current order control in the upstream menu.
+// The illustrated guide uses the full catalogue. Board links only point to
+// categories with available rows, and fall back to the menu overview.
+function mealSlots(all){
+ const makePart=(art,names,side)=>{
+  const choices=names.map(name=>all.find(i=>i.name===name)).filter(Boolean);
+  const primary=choices.find(i=>i.available)||choices[0];
+  if(!primary)return null;
+  const extra=side&&all.find(i=>i.name===side);
+  const available=all.some(i=>i.available&&i.category===primary.category);
+  return {art,dishes:[primary,extra].filter(Boolean),category:available?primary.category:'featured'};
+ };
+ return [
+  makePart('dosas',['Podi Dosa','Masala Dosa'],'Coffee'),
+  makePart('pappu',['Rice Pappu','Veg Meal']),
+  makePart('cup',['Ginger Tea','Tea'],'Mud Cake'),
+  makePart('rice',['Chicken Dum Biryani Full','Chicken Dindigul Biryani'])
+ ];
+}
 function updateDisplay(all){
  const listed=name=>all.some(i=>i.name===name);
  const available=all.filter(i=>i.available);
  const hasCategory=c=>available.some(i=>i.category===c);
- const dish=name=>available.find(i=>i.name===name);
  const first=listed('Breakfast Combo'),second=listed('Truffle Pastry');
  $('.first').hidden=!first;$('.second').hidden=!second;
  const headline=all.some(i=>/dosa/i.test(i.name))&&all.some(i=>i.category==='Desserts');
@@ -178,17 +193,7 @@ function updateDisplay(all){
   b.disabled=!hasCategory(b.dataset.filter);
   b.setAttribute('aria-label',b.disabled?b.querySelector('img').alt:'Browse '+b.dataset.filter.toLowerCase());
  }
- const makePart=(art,main,side)=>{
-  const primary=dish(main);
-  if(!primary)return null;
-  return {art,dishes:[primary,dish(side)].filter(Boolean),category:primary.category};
- };
- slots=[
-  makePart('dosas','Podi Dosa','Coffee')||makePart('dosas','Masala Dosa'),
-  makePart('pappu','Rice Pappu')||makePart('pappu','Veg Meal'),
-  makePart('cup','Ginger Tea','Mud Cake')||makePart('cup','Tea'),
-  makePart('rice','Chicken Dum Biryani Full')||makePart('rice','Chicken Dindigul Biryani')
- ];
+ slots=mealSlots(all);
  times.forEach((b,i)=>b.hidden=!slots[i]);
  day.hidden=!slots.some(Boolean);
  document.querySelectorAll('a[href="#day"]').forEach(el=>el.hidden=day.hidden);

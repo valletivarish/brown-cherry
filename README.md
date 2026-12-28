@@ -12,7 +12,7 @@ Run `node build.mjs .` at the repository root to bundle static assets and the ha
 
 The read-only `/api/menu` route reads public Petpooja menu HTML through an anonymous session. This is a web scraper. It never submits an order. Confirm permission for automated access with Petpooja and use an approved feed when available. If the upstream layout changes, check `menu-source.mjs`.
 
-Each page load or refresh requests the menu once. Browsing, searching, changing tabs and leaving the page open make no extra menu requests. The worker shares simultaneous requests and stores no completed menu. The board uses available dishes and their prices. The full catalogue determines which food photographs and dish-specific reviews are eligible. A failed load shows Refresh page and Call us. There is no bundled menu snapshot.
+Each page load or refresh requests the menu once. Browsing, searching, changing tabs and leaving the page open make no extra menu requests. The worker shares simultaneous requests and stores no completed menu. The board uses available dishes and their prices. The meal guide, food photos and dish-specific reviews use the entire catalogue, including temporarily unavailable dishes. The guide links to a populated category or the menu overview. A failed load shows Refresh page and Call us. There is no bundled menu snapshot.
 
 ## Event themes
 
